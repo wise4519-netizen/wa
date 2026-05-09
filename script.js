@@ -29,7 +29,7 @@ document.querySelectorAll('.header__nav a').forEach(link => {
 
 // スクロールアニメーション
 const fadeEls = document.querySelectorAll(
-  '.about__card, .services__card, .prop-card, .flow__step, .testimonial-card, .stats__item, .section-header'
+  '.about__card, .services__card, .collaboration__panel, .collaboration__card, .prop-card, .flow__step, .testimonial-card, .stats__item, .section-header'
 );
 
 fadeEls.forEach(el => el.classList.add('fade-in'));
