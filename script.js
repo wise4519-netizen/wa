@@ -29,7 +29,7 @@ document.querySelectorAll('.header__nav a').forEach(link => {
 
 // スクロールアニメーション
 const fadeEls = document.querySelectorAll(
-  '.about__card, .services__card, .prop-card, .flow__step, .testimonial-card, .stats__item, .section-header'
+  '.about__card, .services__card, .prop-card, .flow__step, .testimonial-card, .stats__item, .section-header, .ai-support__content, .ai-support__panel'
 );
 
 fadeEls.forEach(el => el.classList.add('fade-in'));
@@ -81,3 +81,24 @@ window.addEventListener('scroll', () => {
     header.style.boxShadow = '0 1px 0 #e0e6ef';
   }
 }, { passive: true });
+
+
+// Gemini・NotebookLM・Claude Code連携相談ボタンでフォーム内容を補助入力
+const aiConsultButtons = document.querySelectorAll('[data-ai-consult], [data-claude-share]');
+const inquirySelect = document.querySelector('#inquiry');
+const messageTextarea = document.querySelector('#message');
+
+aiConsultButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    if (inquirySelect) {
+      inquirySelect.value = 'ai';
+    }
+
+    if (messageTextarea && !messageTextarea.value.trim()) {
+      const isClaudeShare = button.matches('[data-claude-share]');
+      messageTextarea.value = isClaudeShare
+        ? 'Claude Code共有用メモの作成を希望します。希望エリア・予算・間取り・通勤時間・候補物件メモ・確認したい資料を、スタッフと共有しやすい形式に整理してください。'
+        : 'Gemini・NotebookLM・Claude Code連携AI相談を希望します。希望エリア・予算・間取り・通勤時間・候補物件メモなどを整理して提案してほしいです。GeminiやNotebookLMで整理した内容があれば追記します。';
+    }
+  });
+});
